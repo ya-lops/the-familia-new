@@ -1,0 +1,34 @@
+:root {
+  /* Palette — Aurum Editorial Monochrome & Warm Stone */
+  --canvas-light: #f4f2ed;
+  --canvas-light-elevated: #faf9f6;
+  --canvas-stone: #d6d1c9;
+  --canvas-dark: #111111;
+  --canvas-dark-elevated: #181818;
+
+  /* Ink */
+  --ink-primary: #121212;
+  --ink-secondary: #58554e;
+  --ink-muted: #78746c;
+  --ink-inverse: #f4f2ed;
+  --ink-inverse-secondary: #b5b1a8;
+  --ink-inverse-muted: #8a867e;
+
+  /* Architectural Hairlines */
+  --rule-light: #dedad1;
+  --rule-stone: #bfbab0;
+  --rule-dark: #272727;
+
+  /* Accent */
+  --accent-obsidian: #111111;
+  --accent-obsidian-hover: #2b2b2b;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --container-max: 1380px;
+  --gutter: clamp(1.25rem, 3vw, 3rem);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}

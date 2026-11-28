@@ -1,0 +1,205 @@
+---
+import "@/styles/global.css";
+
+import FavIcon from "@/components/app/FavIcon.astro";
+import MetaOg from "@/components/app/MetaOg.astro";
+import MetaTwitter from "@/components/app/MetaTwitter.astro";
+import ExternalFonts from "@/components/app/ExternalFonts.astro";
+import AppHeader from "@/components/app/AppHeader.astro";
+import AppFooter from "@/components/app/AppFooter.astro";
+import BookingModal from "@/components/BookingModal.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "the Familia — Marco DiMarco Method",
+  description = "the Familia – a method for quickly immersing yourself in the world of gangsters. Gangster jobs for 10 minutes without contract killings from level zero.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <MetaTwitter />
+    <MetaOg />
+    <FavIcon />
+    <ExternalFonts />
+    <script is:inline>
+      if (
+        "IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        document.documentElement.classList.add("js-reveal");
+      }
+    </script>
+  </head>
+  <body>
+    <AppHeader />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <AppFooter />
+    <BookingModal />
+
+    <script>
+      let revealObserver: IntersectionObserver | null = null;
+
+      function teardownReveal(): void {
+        if (revealObserver) {
+          revealObserver.disconnect();
+          revealObserver = null;
+        }
+      }
+
+      function initReveal(root: ParentNode = document): void {
+        const nodes = root.querySelectorAll<HTMLElement>("[data-reveal]:not([data-init='1'])");
+        if (nodes.length === 0) return;
+
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!("IntersectionObserver" in window) || reducedMotion) {
+          nodes.forEach((el) => {
+            el.dataset.init = "1";
+            el.classList.add("is-revealed");
+          });
+          return;
+        }
+
+        if (!revealObserver) {
+          revealObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-revealed");
+                  revealObserver?.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+          );
+        }
+
+        nodes.forEach((el) => {
+          el.dataset.init = "1";
+          revealObserver?.observe(el);
+        });
+      }
+
+      function initDialogCommands(): void {
+        if (document.documentElement.dataset.familiaDialogCmdInit === "1") return;
+        document.documentElement.dataset.familiaDialogCmdInit = "1";
+
+        const supportsCommandFor = "commandForElement" in HTMLButtonElement.prototype;
+        const supportsClosedBy = "closedBy" in HTMLDialogElement.prototype;
+
+        document.addEventListener("click", (event: MouseEvent) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          // Close navigation drawer when an anchor link inside it is activated
+          const navLink = target.closest<HTMLAnchorElement>("dialog[data-close-on-nav] a[href]");
+          if (navLink) {
+            const navDialog = navLink.closest("dialog");
+            if (navDialog instanceof HTMLDialogElement && navDialog.open) {
+              navDialog.close();
+            }
+            return;
+          }
+
+          // Native Invoker Commands (`commandfor` + `command`) coordination & fallback
+          const invoker = target.closest<HTMLButtonElement>("button[commandfor][command]");
+          if (invoker) {
+            const targetId = invoker.getAttribute("commandfor");
+            const command = invoker.getAttribute("command");
+            if (!targetId || !command) return;
+
+            const dialog = document.getElementById(targetId);
+            if (!(dialog instanceof HTMLDialogElement)) return;
+
+            if (command === "show-modal") {
+              // If triggered from inside another open dialog (e.g. mentor dossier or mobile drawer), close it first
+              const parentDialog = invoker.closest("dialog");
+              if (
+                parentDialog instanceof HTMLDialogElement &&
+                parentDialog !== dialog &&
+                parentDialog.open
+              ) {
+                parentDialog.close();
+              }
+
+              // Prefill booking form context when opening #booking-dialog
+              if (targetId === "booking-dialog") {
+                const plan = invoker.dataset.bookingPlan ?? "free-job";
+                const mentorId = invoker.dataset.bookingMentor ?? "any";
+                window.dispatchEvent(
+                  new CustomEvent("familia:prefill-booking", { detail: { plan, mentorId } })
+                );
+              }
+
+              // Fallback for browsers without native Invoker Commands API
+              if (!supportsCommandFor && !dialog.open) {
+                dialog.showModal();
+              }
+              return;
+            }
+
+            if ((command === "close" || command === "request-close") && !supportsCommandFor) {
+              if (dialog.open) {
+                dialog.close();
+              }
+              return;
+            }
+          }
+
+          // Fallback for `closedby="any"` (light-dismiss backdrop click on <dialog>)
+          if (!supportsClosedBy && target instanceof HTMLDialogElement) {
+            if (
+              target.getAttribute("closedby") === "any" &&
+              target.open &&
+              (event.clientX !== 0 || event.clientY !== 0)
+            ) {
+              const rect = target.getBoundingClientRect();
+              const isInside =
+                event.clientX >= rect.left &&
+                event.clientX <= rect.right &&
+                event.clientY >= rect.top &&
+                event.clientY <= rect.bottom;
+              if (!isInside) {
+                target.close();
+              }
+            }
+          }
+        });
+      }
+
+      initDialogCommands();
+      initReveal(document);
+
+      document.addEventListener("astro:page-load", () => {
+        initDialogCommands();
+        initReveal(document);
+      });
+
+      document.addEventListener("astro:before-swap", () => {
+        teardownReveal();
+      });
+
+      document.addEventListener("htmx:afterSwap", (event: Event) => {
+        const customEvent = event as CustomEvent<{ elt?: HTMLElement }>;
+        const swappedEl = customEvent.detail?.elt;
+        if (swappedEl) {
+          initReveal(swappedEl);
+          window.Alpine?.initTree(swappedEl);
+        }
+      });
+    </script>
+  </body>
+</html>

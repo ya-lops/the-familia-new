@@ -1,0 +1,316 @@
+---
+---
+
+<footer
+  class="site-footer is-dark"
+  x-data="footerSignup()"
+  data-cmp="AppFooter"
+>
+  <!-- Top Band: Free Job & 25% Discount Inline Signup -->
+  <div id="free-lesson-form" class="+container _lead">
+    <div class="_lead-copy" data-reveal>
+      <h2 class="+typo-display _lead-title">The first job, on the house.</h2>
+      <p class="_lead-sub">
+        Sign up for a free introductory lesson with your future boss and get up
+        to 25% discount on your first deal.
+      </p>
+    </div>
+
+    <div class="_lead-form-wrap" data-reveal style="--reveal-delay: 100ms">
+      <form
+        class="_form"
+        x-on:submit.prevent="submit()"
+        novalidate
+      >
+        <label for="footer-contact" class="sr-only">
+          Email or WhatsApp number
+        </label>
+        <input
+          type="text"
+          id="footer-contact"
+          name="contact"
+          placeholder="Your email or WhatsApp"
+          required
+          autocomplete="email"
+          class="_input"
+          x-model="contact"
+        />
+        <button type="submit" class="_submit">
+          Sign up <span aria-hidden="true">↗</span>
+        </button>
+      </form>
+      <p
+        class="_feedback"
+        role="status"
+        aria-live="polite"
+        x-text="feedback"
+        x-bind:data-state="state"
+      ></p>
+    </div>
+  </div>
+
+  <!-- Bottom Band: Wordmark · Navigation & Contacts · Grove Street Address -->
+  <div class="_bottom">
+    <div class="+container _bottom-grid">
+      <div class="_brand-col">
+        <a href="/" class="_wordmark">THE FAMILIA</a>
+        <p class="_tagline">
+          the Familia – the most effective method to become a Capo
+        </p>
+      </div>
+
+      <div class="_links">
+        <div class="_col">
+          <span class="+eyebrow">Navigation</span>
+          <ul class="_list">
+            <li><a href="/#about" class="_link">Story</a></li>
+            <li><a href="/#how-it-works" class="_link">How it works</a></li>
+            <li><a href="/#mentors" class="_link">Mentors</a></li>
+            <li><a href="/#pricing" class="_link">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="_col">
+          <span class="+eyebrow">Contacts</span>
+          <ul class="_list">
+            <li>
+              <button
+                type="button"
+                class="_link"
+                commandfor="booking-dialog"
+                command="show-modal"
+                data-booking-plan="free-job"
+              >
+                WhatsApp
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="_link"
+                commandfor="booking-dialog"
+                command="show-modal"
+                data-booking-plan="free-job"
+              >
+                Instagram
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="_link"
+                commandfor="booking-dialog"
+                command="show-modal"
+                data-booking-plan="free-job"
+              >
+                YouTube
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="_meta">
+        <span class="+eyebrow">Address</span>
+        <p>123, Grove Street · Los Santos</p>
+        <p class="_copy">&copy; 2024 the Familia</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--canvas-dark);
+    color: var(--ink-inverse);
+    border-top: 1px solid var(--rule-dark);
+
+    ._lead {
+      padding-block: clamp(3.5rem, 6vw, 5.25rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      align-items: end;
+
+      @media (min-width: 900px) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 4rem;
+      }
+    }
+
+    ._lead-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    ._lead-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+      color: var(--ink-inverse);
+    }
+
+    ._lead-sub {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-inverse-secondary);
+      max-width: 44ch;
+    }
+
+    ._lead-form-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    ._form {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid color-mix(in oklch, var(--canvas-dark), var(--canvas-light) 24%);
+      padding-bottom: 0.65rem;
+      transition: border-color 180ms var(--ease-editorial);
+
+      &:focus-within {
+        border-bottom-color: var(--canvas-light);
+      }
+    }
+
+    ._input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      outline: none;
+      font-size: 15px;
+      color: var(--ink-inverse);
+      padding-block: 0.35rem;
+
+      &::placeholder {
+        color: var(--ink-inverse-muted);
+      }
+    }
+
+    ._submit {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-inverse);
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 40px;
+      padding-inline: 0.25rem;
+      transition: opacity 180ms var(--ease-editorial);
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+
+    ._feedback {
+      min-height: 1.4em;
+      font-size: 13px;
+      color: var(--ink-inverse-secondary);
+
+      &[data-state="error"] {
+        color: oklch(78% 0.11 22);
+      }
+
+      &[data-state="success"] {
+        color: oklch(86% 0.06 145);
+      }
+    }
+
+    ._bottom {
+      border-top: 1px solid var(--rule-dark);
+      padding-block: 2.5rem 3rem;
+    }
+
+    ._bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+
+      @media (min-width: 860px) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.85fr);
+        gap: 3rem;
+      }
+    }
+
+    ._brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    ._wordmark {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-inverse);
+      white-space: nowrap;
+    }
+
+    ._tagline {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-inverse-muted);
+      max-width: 30ch;
+    }
+
+    ._links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    ._col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    ._list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    ._link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-inverse-secondary);
+      transition: color 180ms var(--ease-editorial);
+
+      &:hover {
+        color: var(--ink-inverse);
+      }
+    }
+
+    ._meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 13.5px;
+      color: var(--ink-inverse-secondary);
+
+      @media (min-width: 860px) {
+        align-items: flex-end;
+        text-align: right;
+      }
+    }
+
+    ._copy {
+      margin-top: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-inverse-muted);
+    }
+  }
+</style>

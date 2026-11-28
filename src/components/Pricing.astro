@@ -1,0 +1,407 @@
+---
+import tariffs from "@/data/price";
+
+const workflowDetails = [
+  {
+    name: "Real job in 10 mins",
+    text: "If your brain is tired, it rejects new information. Therefore, the job lasts a maximum of 10 minutes, but in an intensive format.",
+  },
+  {
+    name: "No contracts",
+    text: "We don't need to waste time on contracts. More than 60% of mates “bitch out” precisely for this reason. The work requires no preparation, and there is no obligation to a mentor.",
+  },
+  {
+    name: "Up to 3 mentors",
+    text: "To remove the barrier and understand different aspects of the business, 2-3 mentors, including real Capos.",
+  },
+  {
+    name: "You decide how many jobs",
+    text: "You can rob stores, steal cars. We will adapt to your wishes and schedule. But we recommend at least 3 jobs per week.",
+  },
+];
+
+const formatCurrency = (val: number): string =>
+  "$" + val.toLocaleString("en-US");
+---
+
+<section id="pricing" class="pricing +section is-dark" data-cmp="Pricing">
+  <div class="+container _shell">
+    <!-- Dramatic Dark Header -->
+    <div class="_head" data-reveal>
+      <div class="_head-left">
+        <h2 class="+typo-display _head-title">
+          Learn to speak and think like a real Capo from $599.
+        </h2>
+      </div>
+      <p class="_head-aside">
+        Three structured street tracks from Picciotto to Capo. Select your
+        training volume — no long-term contracts, freeze available on advanced
+        tiers.
+      </p>
+    </div>
+
+    <!-- 3-Column Dark Architectural Tariff Grid -->
+    <div class="_grid">
+      {
+        tariffs.map((tariff, idx) => (
+          <div
+            class:list={[
+              "_slot",
+              { "as-featured": Boolean(tariff.popular) },
+            ]}
+          >
+            <article
+              class:list={[
+                "tariff-card",
+                { "as-featured": Boolean(tariff.popular) },
+              ]}
+              data-reveal
+              style={`--reveal-delay: ${idx * 90}ms`}
+            >
+              <div class="_top">
+                {tariff.tag && <span class="+eyebrow">{tariff.tag}</span>}
+                <h3 class="+typo-display _name">{tariff.name.trim()}</h3>
+              </div>
+
+              <div class="_price-block">
+                <div class="+tabular _old">
+                  {formatCurrency(tariff.oldPrice)}
+                </div>
+                <div class="+tabular _total">
+                  {formatCurrency(tariff.price)}
+                </div>
+                <div class="+tabular _per-job">
+                  {formatCurrency(tariff.lessonPrice)} <span>/ job</span>
+                </div>
+              </div>
+
+              <dl class="_specs">
+                <div class="_spec-row">
+                  <dt>Amount</dt>
+                  <dd class="+tabular">{tariff.amount} jobs</dd>
+                </div>
+                <div class="_spec-row">
+                  <dt>Period</dt>
+                  <dd class="+tabular">{tariff.period} weeks</dd>
+                </div>
+                <div class="_spec-row">
+                  <dt>Freeze</dt>
+                  <dd class="+tabular">
+                    {tariff.freezePeriod
+                      ? `${tariff.freezePeriod} days`
+                      : "Standard pace"}
+                  </dd>
+                </div>
+              </dl>
+
+              <div class="_foot">
+                <button
+                  type="button"
+                  class:list={[
+                    tariff.popular ? "+btn-solid" : "+btn-solid-light",
+                    "_cta",
+                  ]}
+                  commandfor="booking-dialog"
+                  command="show-modal"
+                  data-booking-plan={tariff.name.trim().toLowerCase()}
+                >
+                  Get Deal <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Street Workflow Editorial Strip -->
+    <div class="_workflow">
+      <div class="_workflow-header" data-reveal>
+        <h3 class="+typo-display _workflow-title">
+          Stories take place on real streets with a mentor.
+        </h3>
+      </div>
+
+      <div class="_workflow-grid">
+        {
+          workflowDetails.map((item, idx) => (
+            <div
+              class="_workflow-card"
+              data-reveal
+              style={`--reveal-delay: ${idx * 75}ms`}
+            >
+              <h4 class="_workflow-name">{item.name}</h4>
+              <p class="_workflow-text">{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing {
+    background-color: var(--canvas-dark);
+    color: var(--ink-inverse);
+
+    ._shell {
+      container-type: inline-size;
+    }
+
+    ._head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: end;
+      margin-bottom: clamp(2.75rem, 5vw, 4.25rem);
+
+      @container (min-width: 860px) {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.75fr);
+        gap: 3rem;
+      }
+    }
+
+    ._head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    ._head-title {
+      font-size: clamp(2.25rem, 4.4vw, 3.8rem);
+      color: var(--ink-inverse);
+      max-width: 18ch;
+      letter-spacing: -0.03em;
+    }
+
+    ._head-aside {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-inverse-secondary);
+      max-width: 36ch;
+
+      @container (min-width: 860px) {
+        justify-self: end;
+      }
+    }
+
+    ._grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      view-timeline-name: --tariff-grid;
+      view-timeline-axis: block;
+
+      @container (min-width: 860px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.75rem;
+        align-items: stretch;
+      }
+    }
+
+    ._slot {
+      display: flex;
+    }
+
+    ._workflow {
+      margin-top: clamp(3.75rem, 6vw, 5.5rem);
+      padding-top: clamp(2.5rem, 5vw, 3.75rem);
+      border-top: 1px solid var(--rule-dark);
+    }
+
+    ._workflow-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 2.25rem;
+    }
+
+    ._workflow-title {
+      font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+      color: var(--ink-inverse);
+    }
+
+    ._workflow-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+
+      @container (min-width: 600px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @container (min-width: 1020px) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2.25rem;
+      }
+    }
+
+    ._workflow-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    ._workflow-name {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink-inverse);
+    }
+
+    ._workflow-text {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--ink-inverse-secondary);
+    }
+  }
+
+  .tariff-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    background-color: var(--canvas-dark-elevated);
+    border: 1px solid var(--rule-dark);
+    color: var(--ink-inverse);
+    transition: border-color 180ms var(--ease-editorial);
+
+    &:hover {
+      border-color: color-mix(in oklch, var(--canvas-dark), var(--canvas-light) 26%);
+    }
+
+    ._top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    ._name {
+      font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+      font-weight: 400;
+    }
+
+    ._price-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    ._old {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-decoration: line-through;
+      color: var(--ink-inverse-muted);
+    }
+
+    ._total {
+      font-size: clamp(2.1rem, 3vw, 2.75rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    ._per-job {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--ink-inverse-secondary);
+      margin-top: 0.25rem;
+
+      span {
+        opacity: 0.75;
+      }
+    }
+
+    ._specs {
+      border-top: 1px solid var(--rule-dark);
+      display: flex;
+      flex-direction: column;
+    }
+
+    ._spec-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.85rem;
+      border-bottom: 1px solid var(--rule-dark);
+      font-size: 14px;
+
+      dt {
+        color: var(--ink-inverse-muted);
+      }
+
+      dd {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--ink-inverse);
+      }
+    }
+
+    ._foot {
+      margin-top: auto;
+    }
+
+    ._cta {
+      width: 100%;
+    }
+
+    &.as-featured {
+      background-color: var(--canvas-light);
+      color: var(--ink-primary);
+      border-color: var(--canvas-light);
+
+      .\+eyebrow {
+        color: var(--ink-muted);
+      }
+
+      ._old {
+        color: var(--ink-muted);
+      }
+
+      ._per-job {
+        color: var(--ink-secondary);
+      }
+
+      ._specs {
+        border-top-color: var(--rule-light);
+      }
+
+      ._spec-row {
+        border-bottom-color: var(--rule-light);
+
+        dt {
+          color: var(--ink-secondary);
+        }
+
+        dd {
+          color: var(--ink-primary);
+        }
+      }
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+      @keyframes featuredCardFloat {
+        from {
+          transform: translateY(16px);
+        }
+        to {
+          transform: translateY(-16px);
+        }
+      }
+
+      .pricing ._slot.as-featured {
+        will-change: transform;
+        animation: featuredCardFloat linear both;
+        animation-timeline: --tariff-grid;
+        animation-range: entry 0% exit 100%;
+      }
+    }
+  }
+</style>

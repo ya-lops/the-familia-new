@@ -1,0 +1,172 @@
+---
+---
+
+<section id="about" class="story" data-cmp="StorySection">
+  <div class="_grid">
+    <div class="_left">
+      <div class="_inner" data-reveal>
+        <h2 class="_headline +typo-display">MARCO DIMARCO STORY.</h2>
+
+        <div class="_prose">
+          <p>
+            Marco DiMarco is a young and ambitious gangster who grew up in the
+            poor neighborhoods of Los Santos. Since childhood, he was surrounded
+            by violence and crime, which influenced his character and worldview.
+            Marco quickly realized that the only way to survive in this world was
+            to become strong and cruel.
+          </p>
+
+          <p>
+            In his youth, he began boxing to become stronger and more confident.
+            But his talent and ambitions were not limited to sports. Marco dreamed
+            of power and wealth, and he knew that the only way to achieve this was
+            to become part of the criminal world.
+          </p>
+
+          <p>
+            He soon joined one of the local gangs and began his career as a
+            gangster. He quickly established himself as a brutal and ruthless
+            fighter, ready to do anything for his gang. Marco became known for his
+            daring robberies, bloody showdowns and merciless murders.
+          </p>
+
+          <p>
+            Today Marco DiMarco is one of the most powerful gangsters in Los
+            Santos. He controls most of the city and has many enemies and allies.
+            But despite all his achievements, Marco does not stop there and
+            continues to strive for more. He is always ready for new challenges
+            and is ready to risk everything for his goal — to become the most
+            powerful gangster.
+          </p>
+        </div>
+
+        <a href="#how-it-works" class="_link +link-editorial">
+          Explore the method <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="_right">
+      <div class="_media" data-reveal="media">
+        <img
+          src="/images/mentor.jpg"
+          alt="Marco DiMarco walking through Los Santos streets"
+          class="_img +img-warm"
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .story {
+    background-color: var(--canvas-stone);
+    border-top: 1px solid var(--rule-stone);
+    border-bottom: 1px solid var(--rule-stone);
+    container-type: inline-size;
+
+    & ._grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      @container (min-width: 920px) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        align-items: stretch;
+      }
+    }
+
+    & ._left {
+      padding: clamp(3.5rem, 6vw, 5.5rem) var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    & ._inner {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+
+      @container (min-width: 920px) {
+        padding-right: clamp(1rem, 3vw, 3rem);
+      }
+    }
+
+    & ._headline {
+      font-size: clamp(2.4rem, 4.4vw, 4rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--ink-primary);
+      text-transform: uppercase;
+      max-width: 10ch;
+    }
+
+    & ._prose {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: color-mix(in oklch, var(--ink-primary), var(--canvas-stone) 14%);
+      max-width: 54ch;
+    }
+
+    & ._link {
+      margin-top: 0.5rem;
+      color: var(--ink-primary);
+    }
+
+    & ._right {
+      position: relative;
+      min-height: 420px;
+      background-color: var(--canvas-dark-elevated);
+      overflow: clip;
+      view-timeline-name: --story-bg;
+      view-timeline-axis: block;
+
+      @container (min-width: 920px) {
+        min-height: 620px;
+      }
+    }
+
+    & ._media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    & ._img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes storyBgParallax {
+        from {
+          transform: translateY(-9%) scale(1.18);
+        }
+        to {
+          transform: translateY(9%) scale(1.18);
+        }
+      }
+
+      .story ._img {
+        will-change: transform;
+        animation: storyBgParallax linear both;
+        animation-timeline: --story-bg;
+        animation-range: entry 0% exit 100%;
+      }
+    }
+  }
+</style>

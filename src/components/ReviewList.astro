@@ -1,0 +1,247 @@
+---
+import reviews from "@/data/reviews";
+
+const initial = reviews[0];
+const alpinePayload = JSON.stringify(
+  reviews.map(({ text, name, image }) => ({ text, name, image }))
+);
+---
+
+<section
+  id="stories"
+  class="reviews +section"
+  x-data={`reviewSwitcher(${alpinePayload})`}
+  data-cmp="ReviewList"
+>
+  <div class="+container _shell">
+    <!-- Asymmetric Editorial Quote Layout -->
+    <div class="_grid">
+      <div class="_left" data-reveal>
+        <h2 class="+typo-display _title">
+          More than 300 of our Giovane D'Onore have become Capo.
+        </h2>
+      </div>
+
+      <div
+        class="_right"
+        x-bind:class="{ 'is-swapping': swapping }"
+        data-reveal
+        style="--reveal-delay: 110ms"
+      >
+        <blockquote
+          class="_quote"
+          x-text="`“${current.text}”`"
+        >
+          “{initial.text}”
+        </blockquote>
+
+        <div class="_author">
+          <img
+            src={initial.image}
+            alt={initial.name}
+            x-bind:src="current.image"
+            x-bind:alt="current.name"
+            class="+img-mono _author-avatar"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+          <div class="_author-meta">
+            <strong x-text="current.name">{initial.name}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All 3 Real Testimonials Selectable Row -->
+    <div class="_cards" role="list" aria-label="Graduate stories">
+      {
+        reviews.map((review, idx) => (
+          <button
+            type="button"
+            class="story-tile"
+            x-bind:class={`{ 'is-active': activeIndex === ${idx} }`}
+            x-bind:aria-pressed={`activeIndex === ${idx} ? 'true' : 'false'`}
+            x-on:click={`select(${idx})`}
+            aria-pressed={idx === 0 ? "true" : "false"}
+            data-reveal
+            style={`--reveal-delay: ${idx * 80}ms`}
+          >
+            <div class="_top">
+              <img
+                src={review.image}
+                alt={review.name}
+                class="+img-mono _thumb"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+              <div class="_head">
+                <span class="_name">{review.name}</span>
+              </div>
+            </div>
+            <p class="_excerpt">“{review.text}”</p>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews {
+    background-color: var(--canvas-light);
+    border-top: 1px solid var(--rule-light);
+
+    ._shell {
+      container-type: inline-size;
+    }
+
+    ._grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+      padding-bottom: clamp(3rem, 5vw, 4.25rem);
+      border-bottom: 1px solid var(--rule-light);
+
+      @container (min-width: 900px) {
+        grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.35fr);
+        gap: 4rem;
+      }
+    }
+
+    ._left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    ._title {
+      font-size: clamp(1.9rem, 3vw, 2.75rem);
+      color: var(--ink-primary);
+      max-width: 15ch;
+    }
+
+    ._right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      transition:
+        opacity 180ms var(--ease-editorial),
+        transform 180ms var(--ease-editorial);
+
+      &.is-swapping {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      @container (min-width: 900px) {
+        padding-left: 3rem;
+        border-left: 1px solid var(--rule-light);
+      }
+    }
+
+    ._quote {
+      font-size: clamp(1.35rem, 2.4vw, 2.05rem);
+      line-height: 1.32;
+      letter-spacing: -0.025em;
+      font-weight: 400;
+      color: var(--ink-primary);
+      max-width: 34ch;
+      text-wrap: pretty;
+    }
+
+    ._author {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    ._author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--rule-light);
+    }
+
+    ._author-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      strong {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink-primary);
+      }
+    }
+
+    ._cards {
+      margin-top: clamp(2rem, 4vw, 3rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+
+      @container (min-width: 780px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+      }
+    }
+  }
+
+  .story-tile {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.35rem;
+    border: 1px solid var(--rule-light);
+    background-color: transparent;
+    transition:
+      background-color 180ms var(--ease-editorial),
+      border-color 180ms var(--ease-editorial);
+
+    &:hover {
+      background-color: var(--canvas-light-elevated);
+      border-color: color-mix(in oklch, var(--canvas-light), var(--ink-primary) 28%);
+    }
+
+    &.is-active {
+      background-color: var(--canvas-light-elevated);
+      border-color: var(--ink-primary);
+    }
+
+    ._top {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    ._thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    ._head {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    ._name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    ._excerpt {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+    }
+  }
+</style>

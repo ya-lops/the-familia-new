@@ -1,0 +1,310 @@
+---
+const navLinks = [
+  { label: "Story", href: "/#about" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Mentors", href: "/#mentors" },
+  { label: "Pricing", href: "/#pricing" },
+];
+
+const barInnerCls = "+container flex items-center justify-between gap-8 h-16";
+const drawerHeadCls = "flex items-center justify-between pb-5";
+const drawerFootCls = "flex flex-col gap-4 pt-6";
+---
+
+<div class="site-header" data-cmp="AppHeader">
+  <div class="_announcement is-dark">
+    <div class="_announcement-text +container">
+      Free introductory lesson with your future boss &nbsp;·&nbsp; Sign up for a free job &amp; get up to 25% discount
+    </div>
+  </div>
+
+  <header class="_bar">
+    <div class={barInnerCls}>
+      <a href="/" class="_brand" aria-label="the Familia home">
+        THE FAMILIA
+      </a>
+
+      <nav class="_nav" aria-label="Primary navigation">
+        {
+          navLinks.map((link) => (
+            <a href={link.href} class="_link">
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex items-center gap-4 shrink-0">
+        <button
+          type="button"
+          class="_cta +btn-solid"
+          commandfor="booking-dialog"
+          command="show-modal"
+          data-booking-plan="free-job"
+        >
+          Get Capo
+        </button>
+
+        <button
+          type="button"
+          class="_menu-btn"
+          aria-label="Open navigation menu"
+          aria-controls="mobile-drawer"
+          commandfor="mobile-drawer"
+          command="show-modal"
+        >
+          <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+            <line x1="0" y1="1" x2="20" y2="1" stroke="currentColor" stroke-width="1.5" />
+            <line x1="0" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.5" />
+            <line x1="0" y1="13" x2="20" y2="13" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Native <dialog> Mobile Drawer with commandfor, closedby="any", ::backdrop & @starting-style -->
+  <dialog
+    id="mobile-drawer"
+    class="mobile-drawer"
+    closedby="any"
+    data-close-on-nav
+    aria-label="Mobile navigation"
+  >
+    <div class="_inner">
+      <div class={`_head ${drawerHeadCls}`}>
+        <span class="_brand">THE FAMILIA</span>
+        <button
+          type="button"
+          class="_close"
+          aria-label="Close navigation menu"
+          commandfor="mobile-drawer"
+          command="close"
+        >
+          Close ×
+        </button>
+      </div>
+
+      <nav class="_nav">
+        {
+          navLinks.map((link) => (
+            <a href={link.href} class="_link">
+              {link.label}
+            </a>
+          ))
+        }
+        <a href="/#stories" class="_link">Their stories</a>
+      </nav>
+
+      <div class={`_foot ${drawerFootCls}`}>
+        <p class="+eyebrow">123, Grove Street · Los Santos</p>
+        <button
+          type="button"
+          class="+btn-solid w-full"
+          commandfor="booking-dialog"
+          command="show-modal"
+          data-booking-plan="free-job"
+        >
+          Get Free Job
+        </button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .site-header {
+    display: contents;
+
+    & ._announcement {
+      background-color: var(--canvas-dark);
+      color: var(--ink-inverse);
+      padding-block: 0.55rem;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    & ._announcement-text {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-inverse-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    & ._bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in oklch, var(--canvas-light), transparent 4%);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    & ._brand {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    & ._nav {
+      display: none;
+      align-items: center;
+      gap: 2.25rem;
+
+      @media (min-width: 860px) {
+        display: flex;
+      }
+    }
+
+    & ._link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-block: 4px;
+      border-bottom: 1px solid transparent;
+      transition:
+        color 180ms var(--ease-editorial),
+        border-color 180ms var(--ease-editorial);
+
+      &:hover {
+        color: var(--ink-primary);
+        border-bottom-color: var(--ink-primary);
+      }
+    }
+
+    & ._cta {
+      min-height: 38px;
+      padding: 0.55rem 1.25rem;
+
+      @media (max-width: 520px) {
+        display: none;
+      }
+    }
+
+    & ._menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding-inline: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+
+      @media (min-width: 860px) {
+        display: none;
+      }
+    }
+  }
+
+  .mobile-drawer {
+    margin: 0 0 0 auto;
+    padding: 0;
+    width: min(360px, 90vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    background-color: var(--canvas-light);
+    color: var(--ink-primary);
+    border: 0;
+    border-left: 1px solid var(--rule-light);
+    opacity: 0;
+    transform: translateX(100%);
+    transition:
+      opacity 220ms var(--ease-editorial),
+      transform 240ms var(--ease-editorial),
+      overlay 240ms allow-discrete,
+      display 240ms allow-discrete;
+
+    &::backdrop {
+      background-color: oklch(15% 0 0 / 0.55);
+      opacity: 0;
+      transition:
+        opacity 220ms var(--ease-editorial),
+        overlay 220ms allow-discrete,
+        display 220ms allow-discrete;
+    }
+
+    &[open] {
+      opacity: 1;
+      transform: translateX(0);
+
+      &::backdrop {
+        opacity: 1;
+      }
+
+      @starting-style {
+        opacity: 0;
+        transform: translateX(100%);
+
+        &::backdrop {
+          opacity: 0;
+        }
+      }
+    }
+
+    & ._inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      padding: 1.5rem 1.75rem 2rem;
+    }
+
+    & ._head {
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    & ._brand {
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    & ._close {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding-inline: 0.25rem;
+      color: var(--ink-secondary);
+    }
+
+    & ._nav {
+      display: flex;
+      flex-direction: column;
+      margin-block: 1.5rem auto;
+    }
+
+    & ._link {
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--rule-light);
+      font-size: 1.35rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    & ._foot {
+      border-top: 1px solid var(--rule-light);
+    }
+  }
+</style>

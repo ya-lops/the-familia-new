@@ -1,0 +1,41 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="404 — Job not found | the Familia">
+  <section class="not-found">
+    <div class="+container _inner">
+      <span class="+eyebrow +tabular">ERROR 404 &nbsp;·&nbsp; LOS SANTOS</span>
+      <h1 class="+typo-display _title">Job not found.</h1>
+      <p class="_desc">
+        The street corner you're looking for doesn't exist. Return to the main
+        dossier.
+      </p>
+      <a href="/" class="+btn-solid">Back to mainpage</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(6rem, 12vw, 10rem);
+
+    ._inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    ._title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--ink-primary);
+    }
+
+    ._desc {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      max-width: 44ch;
+    }
+  }
+</style>

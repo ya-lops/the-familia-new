@@ -1,0 +1,347 @@
+---
+const principles = [
+  {
+    name: "100% practice",
+    text: "Each lesson is 30 minutes of speaking practice, where 50% is listening to questions, 50% is answering them.",
+  },
+  {
+    name: "Dynamics and speed",
+    text: "A mentor creates dynamics so that you can easily perceive future life.",
+  },
+  {
+    name: "Assistance",
+    text: "The mentor’s task is to help and gently push so that there are no long pauses between jobs.",
+  },
+  {
+    name: "Verified training program",
+    text: "The program develops the skill of wielding weapons, making deals and includes all basic vocabulary and grammar.",
+  },
+  {
+    name: "Lesson material",
+    text: "70% — we bring the studied material to automaticity. 30% — learning new material.",
+  },
+];
+---
+
+<section id="how-it-works" class="method +section" data-cmp="HowItWorks">
+  <div class="+container _shell">
+    <div class="_grid">
+      <!-- Left Column: Editorial Intro + 5 Method Principles -->
+      <div class="_col">
+        <div class="_head" data-reveal>
+          <h2 class="+typo-display _title">How the method works.</h2>
+          <p class="_lead">
+            Says Marco DiMarco — every decision is engineered to prepare you for
+            real streets, not textbooks.
+          </p>
+        </div>
+
+        <ol class="_list">
+          {
+            principles.map((item, idx) => (
+              <li
+                class="_item"
+                data-reveal
+                style={`--reveal-delay: ${idx * 65}ms`}
+              >
+                <div class="_item-body">
+                  <h3 class="_item-name">{item.name}</h3>
+                  <p class="_item-text">{item.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <!-- Center Column: Tall Atmospheric Photo + Overlapping Black Field Note -->
+      <div class="_col">
+        <div class="_photo-wrap">
+          <div class="_photo-frame" data-reveal="media" style="--reveal-delay: 80ms">
+            <img
+              src="/images/review3.jpg"
+              alt="Stories take place on real streets of Los Santos"
+              class="+img-warm _photo"
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <div class="_note-parallax">
+            <aside class="_note is-dark" data-reveal style="--reveal-delay: 180ms">
+              <p class="_note-text">
+                Stories take place on real streets with a mentor.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Tabular Ratios + Detail Frame -->
+      <div class="_col as-right">
+        <div class="_stats">
+          <div class="_stat" data-reveal style="--reveal-delay: 90ms">
+            <div class="+tabular _stat-val">70%</div>
+            <p class="_stat-label">
+              bringing studied material to automaticity on every lesson
+            </p>
+          </div>
+
+          <div class="_stat" data-reveal style="--reveal-delay: 160ms">
+            <div class="+tabular _stat-val">30%</div>
+            <p class="_stat-label">
+              learning new street vocabulary, tactics &amp; deal-making
+            </p>
+          </div>
+
+          <div class="_stat" data-reveal style="--reveal-delay: 230ms">
+            <div class="+tabular _stat-val">30 min</div>
+            <p class="_stat-label">
+              50% listening to questions, 50% answering in real time
+            </p>
+          </div>
+        </div>
+
+        <div class="_inset" data-reveal="media" style="--reveal-delay: 260ms">
+          <img
+            src="/images/review1.jpg"
+            alt="Training on the streets of Los Santos"
+            class="+img-warm _inset-img"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .method {
+    background-color: var(--canvas-light);
+
+    ._shell {
+      container-type: inline-size;
+    }
+
+    ._grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+
+      @container (min-width: 1020px) {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.05fr) minmax(240px, 0.72fr);
+        gap: 3.25rem;
+      }
+    }
+
+    ._col.as-right {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+
+      @container (min-width: 1020px) {
+        padding-top: 2rem;
+      }
+    }
+
+    ._head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    ._title {
+      font-size: clamp(2.15rem, 3.6vw, 3.25rem);
+      color: var(--ink-primary);
+    }
+
+    ._lead {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 44ch;
+    }
+
+    ._list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule-light);
+    }
+
+    ._item {
+      padding-block: 1.15rem;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    ._item-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    ._item-name {
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    ._item-text {
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+    }
+
+    ._photo-wrap {
+      position: relative;
+      padding-bottom: 2.25rem;
+      view-timeline-name: --method-overlap;
+      view-timeline-axis: block;
+    }
+
+    ._photo-frame {
+      aspect-ratio: 4 / 4.75;
+      background-color: var(--canvas-dark);
+      overflow: clip;
+      border: 1px solid var(--rule-light);
+    }
+
+    ._photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    ._note-parallax {
+      position: relative;
+      z-index: 2;
+    }
+
+    ._note {
+      position: relative;
+      margin-top: -3.5rem;
+      margin-left: 0;
+      max-width: 270px;
+      background-color: var(--canvas-dark);
+      color: var(--ink-inverse);
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+
+      @container (min-width: 1020px) {
+        margin-left: -1.5rem;
+      }
+    }
+
+    ._note-text {
+      font-size: 17px;
+      line-height: 1.35;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: var(--ink-inverse);
+    }
+
+    ._stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.75rem;
+
+      @container (min-width: 1020px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    ._stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--rule-light);
+
+      &:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+    }
+
+    ._stat-val {
+      font-size: clamp(1.75rem, 2.4vw, 2.2rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink-primary);
+    }
+
+    ._stat-label {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      max-width: 26ch;
+    }
+
+    ._inset {
+      aspect-ratio: 16 / 10;
+      background-color: var(--canvas-dark);
+      overflow: clip;
+      border: 1px solid var(--rule-light);
+      view-timeline-name: --method-inset;
+      view-timeline-axis: block;
+    }
+
+    ._inset-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes methodPhotoParallax {
+        from {
+          transform: translateY(-7%) scale(1.15);
+        }
+        to {
+          transform: translateY(7%) scale(1.15);
+        }
+      }
+
+      @keyframes methodNoteFloat {
+        from {
+          transform: translateY(28px);
+        }
+        to {
+          transform: translateY(-30px);
+        }
+      }
+
+      .method ._photo {
+        will-change: transform;
+        animation: methodPhotoParallax linear both;
+        animation-timeline: --method-overlap;
+        animation-range: entry 0% exit 100%;
+      }
+
+      .method ._note-parallax {
+        will-change: transform;
+        animation: methodNoteFloat linear both;
+        animation-timeline: --method-overlap;
+        animation-range: entry 0% exit 100%;
+      }
+
+      .method ._inset-img {
+        will-change: transform;
+        animation: methodPhotoParallax linear both;
+        animation-timeline: --method-inset;
+        animation-range: entry 0% exit 100%;
+      }
+    }
+  }
+</style>
